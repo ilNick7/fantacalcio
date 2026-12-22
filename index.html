@@ -3,339 +3,839 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Butliga 25–26 • Regolamento ufficiale</title>
+  <title>Butliga 25–26 • Regolamento Ufficiale</title>
+  <meta name="theme-color" content="#2f3f42">
 
-  <meta name="theme-color" content="#f2c94c">
-  
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="apple-touch-icon" href="assets/logo.png">
-  
+  <style>
+    /* ==========================================
+       VARIABILI E DESIGN SYSTEM (style.txt)
+    ========================================== */
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --panel-soft: #f9fafb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --brand: #f2c94c;
+      --brand-soft: #fff4cc;
+      --border: #e5e7eb;
+      --accent: #2f3f42;
+      --accent-hover: #1e292b;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max: 860px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       HEADER STICKY
+    ========================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .topbar {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    /* ==========================================
+       LAYOUT WRAPPER
+    ========================================== */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 8px 16px;
+    }
+
+    .hero h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ==========================================
+       BARRA DI RICERCA INIZIALE & CHIPS
+    ========================================== */
+    .searchCard {
+      background: var(--panel);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      margin-bottom: 20px;
+    }
+
+    .searchLabel {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .searchRow {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .searchRow input {
+      width: 100%;
+      padding: 12px 40px 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: var(--panel-soft);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .searchRow input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .clearBtn {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      display: none;
+      padding: 4px;
+    }
+
+    .chipRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+    }
+
+    .searchMeta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: none;
+    }
+
+    .results {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      display: none;
+    }
+
+    .resultItem {
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .resultItem:hover {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .resultTop {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .resultBadge {
+      background: var(--brand-soft);
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .resultTitle {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .resultSnippet {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    mark {
+      background: var(--brand-soft);
+      color: #92400e;
+      font-weight: 700;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* ==========================================
+       SEZIONI REGOLAMENTO (ACCORDION PULITO)
+    ========================================== */
+    .sectionsHeader {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details[open] {
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    details > summary {
+      list-style: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details > summary:hover {
+      background: var(--panel-soft);
+    }
+
+    .badge {
+      background: var(--brand-soft);
+      color: #92400e;
+      font-weight: 800;
+      border-radius: 999px;
+      min-width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .chev {
+      margin-left: auto;
+      color: var(--muted);
+      font-weight: 400;
+      transition: transform 0.2s;
+    }
+
+    details[open] > summary .chev {
+      transform: rotate(180deg);
+    }
+
+    .content {
+      padding: 4px 16px 16px;
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .sectionSummary {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px stroke var(--border);
+      font-style: italic;
+    }
+
+    .articlesList {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .articlesList p {
+      margin: 0;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.3s;
+    }
+
+    .articlesList p b {
+      color: var(--accent);
+    }
+
+    /* Effetto Evidenziatore quando si seleziona da ricerca */
+    @keyframes flashHighlight {
+      0% { background-color: #fef08a; transform: scale(1.01); }
+      50% { background-color: #fde047; }
+      100% { background-color: transparent; transform: scale(1); }
+    }
+
+    .flash {
+      animation: flashHighlight 1.2s ease-in-out;
+    }
+
+    /* ==========================================
+       HINT & FOOTER
+    ========================================== */
+    .hint {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-soft);
+      color: #92400e;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 16px 0 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toTop {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
 </head>
 
 <body id="top">
 
 <header>
   <div class="topbar">
-    <div class="logo">
-      <img src="assets/logo.png" alt="Butliga">
-    </div>
+    <div class="logo">B</div>
     <h1>Butliga 25–26</h1>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- HERO -->
   <section class="hero">
-    <h2>Regolamento Butliga 2025–26</h2>
-    <p>Documento ufficiale della lega Fantacalcio Butliga.</p>
+    <h2>Regolamento Ufficiale</h2>
+    <p>Stagione Fantacalcio 2025–2026</p>
   </section>
 
-  <!-- SEARCH -->
-  <section class="card" id="searchCard">
-    <strong>Cerca nel regolamento</strong>
+  <!-- BARRA DI RICERCA INIZIALE -->
+  <section class="searchCard" id="searchCard">
+    <label for="searchInput" class="searchLabel">🔍 Cerca nel regolamento</label>
     <div class="searchRow">
-      <input id="searchInput" type="search" placeholder="Cerca… (es. mancata formazione, scambi gennaio)">
+      <input id="searchInput" type="search" placeholder="Es. mancata formazione, scambi gennaio, 6 politico..." autocomplete="off">
+      <button id="clearSearch" class="clearBtn" title="Cancella">✕</button>
     </div>
+
+    <!-- Chip di ricerca rapida -->
+    <div class="chipRow">
+      <button class="chip" data-q="formazione">Formazione</button>
+      <button class="chip" data-q="scambi gennaio">Scambi gennaio</button>
+      <button class="chip" data-q="sforamento crediti">Sforamento crediti</button>
+      <button class="chip" data-q="partite rinviate">Partite rinviate</button>
+      <button class="chip" data-q="favoreggiamento">Favoreggiamento</button>
+    </div>
+
     <div id="searchMeta" class="searchMeta"></div>
     <div id="searchResults" class="results"></div>
   </section>
 
-  <!-- HOME: 10 CARD -->
-  <section class="card">
-    <h2 class="homeTitle">Sezioni del regolamento</h2>
+  <div class="hint">
+    📋 Il presente regolamento disciplina la lega Fantacalcio <b>Butliga 25–26</b>. Tutti i partecipanti dichiarano di averlo letto e accettato.
+  </div>
 
-    <div class="sectionList">
-
-      <div class="sectionCard">
-        <h3>Struttura della lega</h3>
-        <p>Definizione della Butliga e competizioni ufficiali.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Partecipanti & Squadre</h3>
-        <p>Gestione squadre, nomi e casi di abbandono.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Asta & Budget</h3>
-        <p>Crediti iniziali, asta e mercati.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Composizione della rosa</h3>
-        <p>Numero giocatori e ruoli.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Formazione & Moduli</h3>
-        <p>Consegna formazione e sostituzioni.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Punteggi</h3>
-        <p>Voti, bonus e malus.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Mercato & Scambi</h3>
-        <p>Scambi e finestre di mercato.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Partite rinviate</h3>
-        <p>Rinvii, recuperi e 6 politico.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Sanzioni</h3>
-        <p>Penalità e irregolarità.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-      <div class="sectionCard">
-        <h3>Disposizioni finali</h3>
-        <p>Validità e poteri decisionali.</p>
-        <button class="sectionBtn" onclick="document.getElementById('s10').scrollIntoView({behavior:'smooth'})">Vedi articoli</button>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- REGOLAMENTO COMPLETO -->
-  <section id="regolamento" class="card">
-
-    <div class="hint">
-      Il presente regolamento disciplina la lega Fantacalcio <b>Butliga 25–26</b>.
-      Tutti i partecipanti dichiarano di averlo letto e accettato.
-    </div>
+  <!-- SEZIONI ED ARTICOLI ORDINATI -->
+  <section id="regolamento">
+    <h3 class="sectionsHeader">Capitoli del Regolamento</h3>
 
     <!-- SEZIONE 1 -->
-    <details id="s1" open>
-      <summary><span class="badge">1</span> Struttura della Lega <span class="chev">⌄</span></summary>
+    <details id="s1">
+      <summary><span class="badge">1</span> Struttura della Lega <span class="chev">▾</span></summary>
       <div class="content">
-        <p>La Butliga è una lega di Fantacalcio composta da 8 squadre.</p>
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-1"><b>Art. 1</b> – La Butliga è una lega di Fantacalcio.</p>
-            <p id="art-2"><b>Art. 2</b> – Competizioni: Butliga e Codiaz.</p>
-            <p id="art-3"><b>Art. 3</b> – La Butliga è la competizione principale.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Definizione della Butliga e competizioni ufficiali.</p>
+        <div class="articlesList">
+          <p id="art-1"><b>Art. 1</b> – La Butliga è una lega di Fantacalcio.</p>
+          <p id="art-2"><b>Art. 2</b> – Competizioni: Butliga e Codiaz.</p>
+          <p id="art-3"><b>Art. 3</b> – La Butliga è la competizione principale.</p>
+        </div>
       </div>
     </details>
 
     <!-- SEZIONE 2 -->
     <details id="s2">
-      <summary><span class="badge">2</span> Partecipanti & Squadre <span class="chev">⌄</span></summary>
+      <summary><span class="badge">2</span> Partecipanti & Squadre <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Gestione individuale delle squadre.</p>
-        <details><summary>📜 Leggi articoli completi</summary><div class="content">
+        <p class="sectionSummary">Gestione squadre, nomi e casi di abbandono.</p>
+        <div class="articlesList">
           <p id="art-4"><b>Art. 4</b> – Una squadra per partecipante.</p>
           <p id="art-5"><b>Art. 5</b> – Nome squadra libero.</p>
           <p id="art-6"><b>Art. 6</b> – Gestione individuale.</p>
           <p id="art-7"><b>Art. 7</b> – Squadra fantasma in caso di abbandono.</p>
-        </div></details>
+        </div>
       </div>
     </details>
 
     <!-- SEZIONE 3 -->
     <details id="s3">
-      <summary><span class="badge">3</span> Asta & Budget <span class="chev">⌄</span></summary>
+      <summary><span class="badge">3</span> Asta & Budget <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Budget iniziale e asta a chiamata.</p>
-        <details><summary>📜 Leggi articoli completi</summary><div class="content">
+        <p class="sectionSummary">Crediti iniziali, asta e mercati.</p>
+        <div class="articlesList">
           <p id="art-8"><b>Art. 8</b> – Budget iniziale 500 crediti.</p>
           <p id="art-9"><b>Art. 9</b> – Asta classica.</p>
           <p id="art-10"><b>Art. 10</b> – Asta per ruoli.</p>
           <p id="art-11"><b>Art. 11</b> – Crediti residui conservati.</p>
           <p id="art-12"><b>Art. 12</b> – Mercati stabiliti dall’admin.</p>
-        </div></details>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 4 -->
     <details id="s4">
-      <summary>
-        <span class="badge">4</span>
-        Composizione della Rosa
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">4</span> Composizione della Rosa <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Ogni squadra deve rispettare una composizione di rosa prestabilita per numero e ruoli.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-13"><b>Art. 13</b> – Ogni squadra è composta da 25 calciatori.</p>
-            <p id="art-14"><b>Art. 14</b> – La rosa deve includere: 3 portieri, 8 difensori, 8 centrocampisti e 6 attaccanti.</p>
-            <p id="art-15"><b>Art. 15</b> – La panchina fa parte integrante della rosa.</p>
-            <p id="art-16"><b>Art. 16</b> – Non sono previsti limiti di calciatori appartenenti alla stessa squadra reale.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Ogni squadra deve rispettare una composizione di rosa prestabilita per numero e ruoli.</p>
+        <div class="articlesList">
+          <p id="art-13"><b>Art. 13</b> – Ogni squadra è composta da 25 calciatori.</p>
+          <p id="art-14"><b>Art. 14</b> – La rosa deve includere: 3 portieri, 8 difensori, 8 centrocampisti e 6 attaccanti.</p>
+          <p id="art-15"><b>Art. 15</b> – La panchina fa parte integrante della rosa.</p>
+          <p id="art-16"><b>Art. 16</b> – Non sono previsti limiti di calciatori appartenenti alla stessa squadra reale.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 5 -->
     <details id="s5">
-      <summary>
-        <span class="badge">5</span>
-        Formazione & Moduli
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">5</span> Formazione & Moduli <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Regole relative alla consegna della formazione e alla gestione delle sostituzioni.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-17"><b>Art. 17</b> – Sono ammessi tutti i moduli previsti dal Fantacalcio.</p>
-            <p id="art-18"><b>Art. 18</b> – La formazione deve essere consegnata entro un minuto prima dell’inizio della prima gara.</p>
-            <p id="art-19"><b>Art. 19</b> – La mancata consegna comporta sconfitta a tavolino per 3–0 e punteggio di 60 punti.</p>
-            <p id="art-20"><b>Art. 20</b> – Sono consentite fino a 5 sostituzioni automatiche con possibile cambio modulo.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Regole relative alla consegna della formazione e alla gestione delle sostituzioni.</p>
+        <div class="articlesList">
+          <p id="art-17"><b>Art. 17</b> – Sono ammessi tutti i moduli previsti dal Fantacalcio.</p>
+          <p id="art-18"><b>Art. 18</b> – La formazione deve essere consegnata entro un minuto prima dell’inizio della prima gara.</p>
+          <p id="art-19"><b>Art. 19</b> – La mancata consegna comporta sconfitta a tavolino per 3–0 e punteggio di 60 punti.</p>
+          <p id="art-20"><b>Art. 20</b> – Sono consentite fino a 5 sostituzioni automatiche con possibile cambio modulo.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 6 -->
     <details id="s6">
-      <summary>
-        <span class="badge">6</span>
-        Punteggi
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">6</span> Punteggi <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Il punteggio di giornata viene calcolato tramite il sistema Fantavoto.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-21"><b>Art. 21</b> – La fonte voti ufficiale è Fantacalcio.it.</p>
-            <p id="art-22"><b>Art. 22</b> – Il sistema di calcolo utilizzato è il Fantavoto.</p>
-            <p id="art-23"><b>Art. 23</b> – Sono applicati i bonus standard.</p>
-            <p id="art-24"><b>Art. 24</b> – Sono applicati i malus standard.</p>
-            <p id="art-25"><b>Art. 25</b> – I calciatori SV non contribuiscono al punteggio.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Il punteggio di giornata viene calcolato tramite il sistema Fantavoto.</p>
+        <div class="articlesList">
+          <p id="art-21"><b>Art. 21</b> – La fonte voti ufficiale è Fantacalcio.it.</p>
+          <p id="art-22"><b>Art. 22</b> – Il sistema di calcolo utilizzato è il Fantavoto.</p>
+          <p id="art-23"><b>Art. 23</b> – Sono applicati i bonus standard.</p>
+          <p id="art-24"><b>Art. 24</b> – Sono applicati i malus standard.</p>
+          <p id="art-25"><b>Art. 25</b> – I calciatori SV non contribuiscono al punteggio.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 7 -->
     <details id="s7">
-      <summary>
-        <span class="badge">7</span>
-        Mercato & Scambi
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">7</span> Mercato & Scambi <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Regole relative agli scambi tra squadre e alle finestre di mercato.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-26"><b>Art. 26</b> – Gli scambi sono consentiti esclusivamente nel mese di gennaio.</p>
-            <p id="art-27"><b>Art. 27</b> – Sono ammessi scambi singoli e multipli.</p>
-            <p id="art-28"><b>Art. 28</b> – Non è previsto un limite al numero di scambi.</p>
-            <p id="art-29"><b>Art. 29</b> – Gli scambi sono automatici e non soggetti ad approvazione.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Regole relative agli scambi tra squadre e alle finestre di mercato.</p>
+        <div class="articlesList">
+          <p id="art-26"><b>Art. 26</b> – Gli scambi sono consentiti esclusivamente nel mese di gennaio.</p>
+          <p id="art-27"><b>Art. 27</b> – Sono ammessi scambi singoli e multipli.</p>
+          <p id="art-28"><b>Art. 28</b> – Non è previsto un limite al numero di scambi.</p>
+          <p id="art-29"><b>Art. 29</b> – Gli scambi sono automatici e non soggetti ad approvazione.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 8 -->
     <details id="s8">
-      <summary>
-        <span class="badge">8</span>
-        Partite Rinviate
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">8</span> Partite Rinviate <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Gestione delle partite rinviate e criteri di calcolo delle giornate.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-30"><b>Art. 30</b> – La gestione si basa sul numero di partite rinviate e sulla tempistica di recupero.</p>
-            <p id="art-31"><b>Art. 31</b> – Con 3 o più partite rinviate la giornata è sospesa salvo votazione.</p>
-            <p id="art-32"><b>Art. 32</b> – Con 1 o 2 rinvii: entro 10 giorni si attende, oltre si assegna 6 politico.</p>
-            <p id="art-33"><b>Art. 33</b> – Il 6 politico sostituisce ogni altro voto.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Gestione delle partite rinviate e criteri di calcolo delle giornate.</p>
+        <div class="articlesList">
+          <p id="art-30"><b>Art. 30</b> – La gestione si basa sul numero di partite rinviate e sulla tempistica di recupero.</p>
+          <p id="art-31"><b>Art. 31</b> – Con 3 o più partite rinviate la giornata è sospesa salvo votazione.</p>
+          <p id="art-32"><b>Art. 32</b> – Con 1 o 2 rinvii: entro 10 giorni si attende, oltre si assegna 6 politico.</p>
+          <p id="art-33"><b>Art. 33</b> – Il 6 politico sostituisce ogni altro voto.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 9 -->
     <details id="s9">
-      <summary>
-        <span class="badge">9</span>
-        Sanzioni Tecniche
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">9</span> Sanzioni Tecniche <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Sanzioni applicate esclusivamente in caso di violazioni tecniche.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-34"><b>Art. 34</b> – Le sanzioni si applicano solo a violazioni tecniche.</p>
-            <p id="art-35"><b>Art. 35</b> – È vietato sforare i crediti disponibili.</p>
-            <p id="art-36"><b>Art. 36</b> – Penalità di 1 punto ogni 5 crediti di sforamento, con raddoppio progressivo.</p>
-            <p id="art-37"><b>Art. 37</b> – Le offerte oltre il limite sono nulle.</p>
-            <p id="art-38"><b>Art. 38</b> – Penalità di 2 punti per ogni offerta eccedente.</p>
-            <p id="art-39"><b>Art. 39</b> – È vietato il favoreggiamento palese.</p>
-            <p id="art-40"><b>Art. 40</b> – Il favoreggiamento è accertato tramite voto unanime dei non coinvolti.</p>
-            <p id="art-41"><b>Art. 41</b> – Penalità di 10 punti per ogni soggetto coinvolto.</p>
-            <p id="art-42"><b>Art. 42</b> – Le penalità si applicano solo alla classifica Butliga.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Sanzioni applicate esclusivamente in caso di violazioni tecniche.</p>
+        <div class="articlesList">
+          <p id="art-34"><b>Art. 34</b> – Le sanzioni si applicano solo a violazioni tecniche.</p>
+          <p id="art-35"><b>Art. 35</b> – È vietato sforare i crediti disponibili.</p>
+          <p id="art-36"><b>Art. 36</b> – Penalità di 1 punto ogni 5 crediti di sforamento, con raddoppio progressivo.</p>
+          <p id="art-37"><b>Art. 37</b> – Le offerte oltre il limite sono nulle.</p>
+          <p id="art-38"><b>Art. 38</b> – Penalità di 2 punti per ogni offerta eccedente.</p>
+          <p id="art-39"><b>Art. 39</b> – È vietato il favoreggiamento palese.</p>
+          <p id="art-40"><b>Art. 40</b> – Il favoreggiamento è accertato tramite voto unanime dei non coinvolti.</p>
+          <p id="art-41"><b>Art. 41</b> – Penalità di 10 punti per ogni soggetto coinvolto.</p>
+          <p id="art-42"><b>Art. 42</b> – Le penalità si applicano solo alla classifica Butliga.</p>
+        </div>
       </div>
     </details>
 
+    <!-- SEZIONE 10 -->
     <details id="s10">
-      <summary>
-        <span class="badge">10</span>
-        Disposizioni Finali
-        <span class="chev">⌄</span>
-      </summary>
-
+      <summary><span class="badge">10</span> Disposizioni Finali <span class="chev">▾</span></summary>
       <div class="content">
-        <p>Disposizioni conclusive e validità del regolamento.</p>
-
-        <details>
-          <summary>📜 Leggi articoli completi</summary>
-          <div class="content">
-            <p id="art-43"><b>Art. 43</b> – I casi non previsti sono regolamentati dall’admin.</p>
-            <p id="art-44"><b>Art. 44</b> – Le decisioni dell’admin possono essere impugnate con votazione.</p>
-            <p id="art-45"><b>Art. 45</b> – Il regolamento non è modificabile durante la stagione.</p>
-            <p id="art-46"><b>Art. 46</b> – Ha priorità il regolamento Butliga.</p>
-            <p id="art-47"><b>Art. 47</b> – Il regolamento è valido dal 15 agosto fino a fine stagione.</p>
-          </div>
-        </details>
+        <p class="sectionSummary">Disposizioni conclusive e validità del regolamento.</p>
+        <div class="articlesList">
+          <p id="art-43"><b>Art. 43</b> – I casi non previsti sono regolamentati dall’admin.</p>
+          <p id="art-44"><b>Art. 44</b> – Le decisioni dell’admin possono essere impugnate con votazione.</p>
+          <p id="art-45"><b>Art. 45</b> – Il regolamento non è modificabile durante la stagione.</p>
+          <p id="art-46"><b>Art. 46</b> – Ha priorità il regolamento Butliga.</p>
+          <p id="art-47"><b>Art. 47</b> – Il regolamento è valido dal 15 agosto fino a fine stagione.</p>
+        </div>
       </div>
     </details>
-
-
   </section>
 
   <footer class="footer">
-    <div>© Butliga 25–26</div>
-    #top⬆️ Torna su</a>
+    <div>© Butliga 25–26 • Lega Fantacalcio</div>
+    <a href="#top" class="toTop">⬆️ Torna su</a>
   </footer>
-
 </main>
 
-<script src="assets/search.js" defer></script>
+<!-- ==========================================
+     MOTORE DI RICERCA INTEGRATO (search.txt)
+========================================== -->
+<script>
+(() => {
+  const REGOLAMENTO_ROOT = '#regolamento';
+  const MAX_RESULTS = 8;
+
+  const stop = new Set([
+    "il","lo","la","i","gli","le","un","uno","una","di","del","dello","della","dei","degli","delle",
+    "a","al","allo","alla","ai","agli","alle","da","dal","dallo","dalla","dai","dagli","dalle",
+    "in","nel","nello","nella","nei","negli","nelle","su","sul","sullo","sulla","sui","sugli","sulle",
+    "per","tra","fra","che","e","o","ma","se","come","cosa","quando","dove","quale","quali","quanto",
+    "sono","sia","essere","viene","vengono","fare","fatto","fai","fa","chi","cui"
+  ]);
+
+  const synonyms = {
+    "formazione": ["schieramento","lineup","consegna"],
+    "consegna": ["inserimento","invio"],
+    "mancata": ["assenza","non"],
+    "tavolino": ["3-0","tre a zero","a tavolino"],
+    "scambi": ["scambio","trade"],
+    "gennaio": ["mese di gennaio"],
+    "sforamento": ["supero","oltre","negativo","credito negativo"],
+    "crediti": ["budget","fondi","soldi"],
+    "rinviate": ["rinvio","recupero","posticipo"],
+    "recupero": ["rinviata","rinviate"],
+    "politico": ["6","sei politico"],
+    "sanzioni": ["penalità","punti tolti","punizioni"]
+  };
+
+  function normalize(s){
+    return (s || "")
+      .toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^\p{L}\p{N}\s-]/gu," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  function tokenize(s){
+    const base = normalize(s).split(" ").filter(w => w && !stop.has(w) && w.length > 1);
+    const expanded = [];
+    for(const w of base){
+      expanded.push(w);
+      if (synonyms[w]) expanded.push(...synonyms[w].map(normalize));
+    }
+    const t = normalize(s);
+    if (/non.*consegn.*formazione|mancat.*formazione/.test(t)) {
+      expanded.push("formazione","consegna","tavolino","60","3-0","sconfitta");
+    }
+    if (/scambi.*gennaio|gennaio.*scambi/.test(t)) expanded.push("scambi","gennaio");
+    if (/sforamento|credito negativo|supero.*crediti|oltre.*crediti/.test(t)) expanded.push("sforamento","crediti","penalità");
+    if (/rinvi|recuper/.test(t)) expanded.push("rinviate","recupero","10","politico","6");
+
+    return [...new Set(expanded)];
+  }
+
+  function fuzzyScore(term, text){
+    if (!term) return 0;
+    if (text.includes(term)) return 3;
+    const parts = text.split(" ");
+    for(const p of parts){
+      if (p.startsWith(term)) return 2;
+    }
+    return 0;
+  }
+
+  function esc(s){
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  const index = [];
+
+  function buildIndex(){
+    index.length = 0;
+    const root = document.querySelector(REGOLAMENTO_ROOT);
+    if (!root) return;
+
+    const topSections = root.querySelectorAll(':scope > details');
+
+    topSections.forEach(sec => {
+      const secSummary = sec.querySelector(':scope > summary');
+      const sectionTitle = secSummary ? secSummary.innerText.replace(/[▾⌄]/g,"").trim() : "Sezione";
+      const outerContent = sec.querySelector(':scope > .content');
+      if (!outerContent) return;
+
+      const pList = outerContent.querySelectorAll('p');
+      pList.forEach(p => {
+        const raw = p.innerText.trim();
+        if (!raw) return;
+
+        const m = raw.match(/Art\.\s*(\d+)/i);
+        const artNum = m ? parseInt(m[1],10) : null;
+        const isSum = p.classList.contains('sectionSummary') || !artNum;
+
+        if (!p.id) p.id = isSum ? `sum-${Math.random().toString(16).slice(2)}` : `art-${artNum}`;
+
+        index.push({
+          kind: isSum ? 'sum' : 'art',
+          artNum: artNum,
+          sectionTitle,
+          text: raw,
+          node: p,
+          outerDetails: sec
+        });
+      });
+    });
+  }
+
+  function highlightSnippet(text, terms){
+    let snip = text;
+    if (snip.length > 220) snip = snip.slice(0, 220) + "…";
+    const t = terms.slice(0,6).sort((a,b)=>b.length-a.length);
+    for(const k of t){
+      if (k.length < 2) continue;
+      const re = new RegExp(`(${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'ig');
+      snip = snip.replace(re, '<mark>$1</mark>');
+    }
+    return snip;
+  }
+
+  function scoreItem(item, qTokens, rawQuery){
+    const text = normalize(item.text + " " + item.sectionTitle);
+    let score = 0;
+
+    for(const t of qTokens) score += fuzzyScore(t, text);
+
+    const artNum = (rawQuery.match(/\bart\.?\s*(\d{1,2})\b/i) || rawQuery.match(/\b(\d{1,2})\b/))?.[1];
+    if (artNum && item.kind === 'art' && item.artNum === parseInt(artNum,10)) score += 10;
+
+    if (item.kind === 'art' && text.includes("sconfitta") && qTokens.includes("formazione")) score += 2;
+    if (item.kind === 'art' && text.includes("gennaio") && qTokens.includes("scambi")) score += 2;
+    if (item.kind === 'art') score += 1;
+
+    return score;
+  }
+
+  function openAndScroll(item){
+    if (item.outerDetails) item.outerDetails.open = true;
+    item.node.scrollIntoView({ behavior:"smooth", block:"center" });
+    item.node.classList.add("flash");
+    setTimeout(()=> item.node.classList.remove("flash"), 1200);
+  }
+
+  function wireSearchUI(){
+    const input = document.getElementById('searchInput');
+    const resultsBox = document.getElementById('searchResults');
+    const meta = document.getElementById('searchMeta');
+    const clearBtn = document.getElementById('clearSearch');
+
+    if (!input || !resultsBox || !meta) return;
+
+    function doSearch(){
+      const q = input.value.trim();
+      if (!q){
+        resultsBox.style.display = "none";
+        meta.style.display = "none";
+        resultsBox.innerHTML = "";
+        if(clearBtn) clearBtn.style.display = "none";
+        return;
+      }
+
+      if(clearBtn) clearBtn.style.display = "block";
+
+      const qTokens = tokenize(q);
+      const scored = index
+        .map(it => ({ it, score: scoreItem(it, qTokens, q) }))
+        .filter(x => x.score > 0)
+        .sort((a,b) => b.score - a.score)
+        .slice(0, MAX_RESULTS);
+
+      meta.style.display = "block";
+      meta.textContent = scored.length
+        ? `Trovati ${scored.length} articoli rilevanti.`
+        : `Nessun articolo trovato. Prova con "formazione", "scambi", "crediti", "rinviate".`;
+
+      if (!scored.length){
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+        return;
+      }
+
+      resultsBox.style.display = "flex";
+      resultsBox.innerHTML = scored.map(({it}) => {
+        const badge = it.kind === 'art' && it.artNum ? `Art. ${it.artNum}` : "Sommario";
+        return `
+          <div class="resultItem" role="button" tabindex="0" data-target="${esc(it.node.id)}">
+            <div class="resultTop">
+              <span class="resultBadge">${esc(badge)}</span>
+              <span class="resultTitle">${esc(it.sectionTitle)}</span>
+            </div>
+            <div class="resultSnippet">${highlightSnippet(esc(it.text), tokenize(q))}</div>
+          </div>
+        `;
+      }).join("");
+
+      resultsBox.querySelectorAll('.resultItem').forEach(el => {
+        const id = el.getAttribute('data-target');
+        const found = index.find(x => x.node.id === id);
+        const go = () => found && openAndScroll(found);
+
+        el.addEventListener('click', go);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+        });
+      });
+    }
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.getAttribute('data-q') || '';
+        doSearch();
+        input.focus();
+      });
+    });
+
+    if(clearBtn){
+      clearBtn.addEventListener('click', () => {
+        input.value = "";
+        doSearch();
+        input.focus();
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+        e.preventDefault();
+        input.focus();
+      }
+    });
+
+    input.addEventListener('input', doSearch);
+  }
+
+  function start(){
+    buildIndex();
+    wireSearchUI();
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
 
 </body>
 </html>
