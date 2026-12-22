@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Butliga 25–26 • Regolamento Ufficiale</title>
+  <title>Butliga 26–27 • Regolamento Ufficiale</title>
   <meta name="theme-color" content="#2f3f42">
 
   <style>
     /* ==========================================
-       VARIABILI E DESIGN SYSTEM (style.txt)
+       VARIABILI E DESIGN SYSTEM
     ========================================== */
     :root {
       --bg: #f4f6f8;
@@ -20,7 +20,6 @@
       --brand-soft: #fff4cc;
       --border: #e5e7eb;
       --accent: #2f3f42;
-      --accent-hover: #1e292b;
       --radius: 14px;
       --radius-sm: 8px;
       --max: 860px;
@@ -106,7 +105,7 @@
     }
 
     /* ==========================================
-       BARRA DI RICERCA INIZIALE & CHIPS
+       BARRA DI RICERCA MINIMALE
     ========================================== */
     .searchCard {
       background: var(--panel);
@@ -157,30 +156,6 @@
       cursor: pointer;
       display: none;
       padding: 4px;
-    }
-
-    .chipRow {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .chip {
-      background: var(--panel-soft);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      color: var(--accent);
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .chip:hover {
-      background: var(--brand-soft);
-      border-color: var(--brand);
     }
 
     .searchMeta {
@@ -360,17 +335,8 @@
     }
 
     /* ==========================================
-       HINT & FOOTER
+       FOOTER
     ========================================== */
-    .hint {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--brand-soft);
-      color: #92400e;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
     .footer {
       margin-top: 30px;
       padding: 16px 0 24px;
@@ -395,7 +361,7 @@
 <header>
   <div class="topbar">
     <div class="logo">B</div>
-    <h1>Butliga 25–26</h1>
+    <h1>Butliga 26–27</h1>
   </div>
 </header>
 
@@ -403,33 +369,19 @@
 
   <section class="hero">
     <h2>Regolamento Ufficiale</h2>
-    <p>Stagione Fantacalcio 2025–2026</p>
+    <p>Stagione Fantacalcio 2026–2027</p>
   </section>
 
-  <!-- BARRA DI RICERCA INIZIALE -->
+  <!-- BARRA DI RICERCA MINIMALE -->
   <section class="searchCard" id="searchCard">
     <label for="searchInput" class="searchLabel">🔍 Cerca nel regolamento</label>
     <div class="searchRow">
-      <input id="searchInput" type="search" placeholder="Es. mancata formazione, scambi gennaio, 6 politico..." autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Cerca un tema o articolo (es. formazione, scambi, sanzioni)..." autocomplete="off">
       <button id="clearSearch" class="clearBtn" title="Cancella">✕</button>
     </div>
-
-    <!-- Chip di ricerca rapida -->
-    <div class="chipRow">
-      <button class="chip" data-q="formazione">Formazione</button>
-      <button class="chip" data-q="scambi gennaio">Scambi gennaio</button>
-      <button class="chip" data-q="sforamento crediti">Sforamento crediti</button>
-      <button class="chip" data-q="partite rinviate">Partite rinviate</button>
-      <button class="chip" data-q="favoreggiamento">Favoreggiamento</button>
-    </div>
-
     <div id="searchMeta" class="searchMeta"></div>
     <div id="searchResults" class="results"></div>
   </section>
-
-  <div class="hint">
-    📋 Il presente regolamento disciplina la lega Fantacalcio <b>Butliga 25–26</b>. Tutti i partecipanti dichiarano di averlo letto e accettato.
-  </div>
 
   <!-- SEZIONI ED ARTICOLI ORDINATI -->
   <section id="regolamento">
@@ -584,13 +536,13 @@
   </section>
 
   <footer class="footer">
-    <div>© Butliga 25–26 • Lega Fantacalcio</div>
+    <div>© Butliga 26–27 • Lega Fantacalcio</div>
     <a href="#top" class="toTop">⬆️ Torna su</a>
   </footer>
 </main>
 
 <!-- ==========================================
-     MOTORE DI RICERCA INTEGRATO (search.txt)
+     MOTORE DI RICERCA CORRETTO
 ========================================== -->
 <script>
 (() => {
@@ -717,7 +669,8 @@
 
     for(const t of qTokens) score += fuzzyScore(t, text);
 
-    const artNum = (rawQuery.match(/\bart\.?\s*(\d{1,2})\b/i) || rawQuery.match(/\b(\d{1,2})\b/))?.[1];
+    const mArt = rawQuery.match(/\bart\.?\s*(\d{1,2})\b/i) || rawQuery.match(/\b(\d{1,2})\b/);
+    const artNum = mArt ? mArt[1] : null;
     if (artNum && item.kind === 'art' && item.artNum === parseInt(artNum,10)) score += 10;
 
     if (item.kind === 'art' && text.includes("sconfitta") && qTokens.includes("formazione")) score += 2;
@@ -764,7 +717,7 @@
       meta.style.display = "block";
       meta.textContent = scored.length
         ? `Trovati ${scored.length} articoli rilevanti.`
-        : `Nessun articolo trovato. Prova con "formazione", "scambi", "crediti", "rinviate".`;
+        : `Nessun articolo trovato. Prova con parole come "formazione", "scambi", "crediti", "rinviate".`;
 
       if (!scored.length){
         resultsBox.style.display = "none";
@@ -797,14 +750,6 @@
         });
       });
     }
-
-    document.querySelectorAll('.chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        input.value = btn.getAttribute('data-q') || '';
-        doSearch();
-        input.focus();
-      });
-    });
 
     if(clearBtn){
       clearBtn.addEventListener('click', () => {
